@@ -1,0 +1,279 @@
+/* Looping explainers. One timeline, four slots of about 3 seconds. */
+
+.scene {
+  --loop: 12s;
+  position: relative;
+}
+.scene-view {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgb(0 255 102 / 0.06), transparent),
+    var(--color-hull);
+}
+.scene-bare .scene-view {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.scene-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scene-pause {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.75);
+  color: var(--color-dim);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.scene-pause:hover {
+  color: var(--color-saber);
+  border-color: var(--color-saber);
+}
+
+.scene-captions {
+  display: grid;
+  grid-auto-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+@media (min-width: 48rem) {
+  .scene-captions {
+    grid-auto-flow: column;
+  }
+}
+.scene-bar {
+  display: block;
+  height: 3px;
+  margin-bottom: 0.9rem;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-saber);
+  box-shadow: 0 0 10px rgb(57 255 20 / 0.6);
+  transform-origin: left;
+}
+
+/* Paint */
+.scene-art { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.scene-art .f-saber { fill: #39ff14; }
+.scene-art .f-text { fill: #eef4ec; }
+.scene-art .f-shine { fill: #eaffe6; }
+.scene-art .f-dim { fill: #6f8270; }
+.scene-art .f-mute { fill: #29352a; }
+.scene-art .f-hull { fill: #0d130e; }
+.scene-art .f-deep { fill: #040604; }
+.scene-art .s-saber { stroke: #39ff14; stroke-width: 2.5; }
+.scene-art .s-text { stroke: #eef4ec; stroke-width: 2.5; }
+.scene-art .s-shine { stroke: #eaffe6; stroke-width: 3; }
+.scene-art .s-alert { stroke: #ff7a5c; stroke-width: 2.5; }
+.scene-art .s-dim { stroke: #6f8270; stroke-width: 2.5; }
+.scene-art .s-line { stroke: #3a4a3c; stroke-width: 2; }
+.scene-art .s-faint { stroke: #29352a; stroke-width: 1.5; }
+.scene-art .s-deep { stroke: #040604; stroke-width: 2.5; }
+.scene-art [stroke-width="3"] { stroke-width: 3; }
+.scene-art [stroke-width="4"] { stroke-width: 4; }
+.scene-art [stroke-width="5"] { stroke-width: 5; }
+.scene-art [stroke-width="8"] { stroke-width: 8; }
+.scene-art [stroke-width="11"] { stroke-width: 11; }
+.scene-art text { stroke: none; font-family: inherit; }
+.scene-art .t-label { fill: #eef4ec; font-size: 19px; font-weight: 650; }
+.scene-art .t-body { fill: #eef4ec; font-size: 18px; font-weight: 600; }
+.scene-art .t-small { fill: #a9b8aa; font-size: 15px; font-weight: 500; }
+.scene-art .t-saber { fill: #39ff14; font-size: 18px; font-weight: 700; }
+.scene-art .t-alert { fill: #ff7a5c; font-size: 18px; font-weight: 700; }
+.scene-art .t-deep { fill: #040604; font-size: 16px; font-weight: 700; }
+
+.beam-halo { stroke: #39ff14; stroke-width: 12; stroke-opacity: 0.22; }
+.beam-core { stroke: #dcffd4; stroke-width: 3.5; }
+
+/* Resting state of the pieces that move */
+.needle, .byte-out, .byte-in { transform-box: fill-box; }
+.needle { transform-origin: bottom; transform: rotate(58deg); }
+.byte-out, .byte-in { opacity: 0; }
+
+/* Small screens: the stage is wider than the frame and a camera follows the story. */
+@container (max-width: 40rem) {
+  .scene-art {
+    width: auto;
+    max-width: none;
+    height: 17.5rem;
+  }
+}
+
+.is-paused *,
+.is-paused *::before {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-view { overflow-x: auto; }
+  .scene-pause { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slot, .say, .beam-halo, .beam-core, .fill,
+  .grow-4, .rise-3, .rise-4, .arc-3, .chart-3, .late-3, .drop-4, .needle, .type-in {
+    animation: var(--loop) linear infinite;
+  }
+
+  /* Slots and beams */
+  .slot-1 { animation-name: slot-1; }
+  .slot-2 { animation-name: slot-2; }
+  .slot-3 { animation-name: slot-3; }
+  .slot-4 { animation-name: slot-4; }
+  .beam-halo, .beam-core { stroke-dasharray: 1 1; }
+  .beam-2 > * { animation-name: beam-2; }
+  .beam-3 > * { animation-name: beam-3; }
+  .beam-4 > * { animation-name: beam-4; }
+
+  /* Caption timeline */
+  .fill-1 { animation-name: fill-1; }
+  .fill-2 { animation-name: fill-2; }
+  .fill-3 { animation-name: fill-3; }
+  .fill-4 { animation-name: fill-4; }
+  .fill-23 { animation-name: fill-23; }
+  .fill-34 { animation-name: fill-34; }
+
+  /* One-off moves inside a slot */
+  .grow-4, .rise-3, .rise-4, .needle, .hand, .spin, .bounce, .eq, .ping, .say {
+    transform-box: fill-box;
+  }
+  .grow-4 { transform-origin: left; animation-name: grow-4; }
+  .rise-3 { transform-origin: bottom; animation-name: rise-3; }
+  .rise-4 { transform-origin: bottom; animation-name: rise-4; }
+  .arc-3 { stroke-dasharray: 1 1; animation-name: draw-3; }
+  .chart-3 { stroke-dasharray: 1 1; animation-name: draw-3; }
+  .late-3 { animation-name: late-3; }
+  .drop-4 { animation-name: drop-4; animation-timing-function: ease-in-out; }
+  .needle { transform-origin: bottom; animation-name: needle; animation-timing-function: ease-in-out; }
+  .type-in { animation-name: type-in; }
+  .say { transform-origin: bottom; }
+  .say-1 { animation-name: say-1; }
+  .say-2 { animation-name: say-2; }
+  .say-3 { animation-name: say-3; }
+
+  /* Always moving */
+  .caret { animation: blink 1s steps(1) infinite; }
+  .spin { transform-origin: center; animation: spin 6s linear infinite; }
+  .hand { transform-origin: bottom; animation: spin 6s linear infinite; }
+  .bounce { transform-origin: bottom; animation: squash 1.2s ease-in-out infinite alternate; }
+  .eq { transform-origin: bottom; animation: eq 0.9s ease-in-out infinite alternate; }
+  .eq-1 { animation-delay: -0.5s; }
+  .eq-2 { animation-delay: -0.2s; }
+  .eq-3 { animation-delay: -0.75s; }
+  .play-bar { transform-box: fill-box; transform-origin: left; animation: play var(--loop) linear infinite; }
+  .ping { transform-origin: center; animation: ping 3s ease-out infinite; }
+  .ping-1 { animation-delay: -1.5s; }
+  .haze { animation: drift 5s ease-in-out infinite alternate; }
+  .haze-slow { animation-duration: 7s; animation-delay: -3s; }
+  .wind { stroke-dasharray: 70 14; animation: dash 2.4s linear infinite; }
+  .wind-slow { animation-duration: 3.4s; }
+  .lane { animation: lane 0.9s linear infinite; }
+  .glow { animation: glow 1.6s ease-in-out infinite alternate; }
+  .neuron { animation: neuron 1.8s ease-in-out infinite; }
+  .neuron-1 { animation-delay: 0.3s; }
+  .neuron-2 { animation-delay: 0.6s; }
+  .layer { animation: layer 2.4s ease-in-out infinite; }
+  .layer-1 { animation-delay: 0.3s; }
+  .layer-2 { animation-delay: 0.6s; }
+  .scan { animation: scan 2.2s ease-in-out infinite alternate; }
+  .nudge { animation: nudge 2.4s ease-in-out infinite alternate; }
+  .drive { animation: drive 4s ease-in-out infinite; }
+  .stagger { animation: stagger 3s ease-in-out infinite; }
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+  .stagger-7 { animation-delay: 0.7s; }
+  .stagger-8 { animation-delay: 0.8s; }
+  .stagger-9 { animation-delay: 0.9s; }
+
+  /* Chat bytes cross the wire once per loop, a little apart */
+  .byte-out { animation: byte-out var(--loop) linear infinite backwards; }
+  .byte-in { animation: byte-in var(--loop) linear infinite backwards; }
+  .byte-1 { animation-delay: 0.18s; }
+  .byte-2 { animation-delay: 0.36s; }
+  .byte-3 { animation-delay: 0.54s; }
+  .byte-4 { animation-delay: 0.72s; }
+
+  @container (max-width: 40rem) {
+    .scene-art { animation: camera var(--loop) ease-in-out infinite; }
+  }
+}
+
+@keyframes slot-1 { 0% { opacity: 0.32; } 4%, 95% { opacity: 1; } 100% { opacity: 0.32; } }
+@keyframes slot-2 { 0%, 22% { opacity: 0.32; } 27%, 95% { opacity: 1; } 100% { opacity: 0.32; } }
+@keyframes slot-3 { 0%, 46% { opacity: 0.32; } 51%, 95% { opacity: 1; } 100% { opacity: 0.32; } }
+@keyframes slot-4 { 0%, 70% { opacity: 0.32; } 75%, 95% { opacity: 1; } 100% { opacity: 0.32; } }
+
+@keyframes beam-2 { 0%, 16% { stroke-dashoffset: 1; opacity: 0; } 16.5% { opacity: 1; } 24%, 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes beam-3 { 0%, 40% { stroke-dashoffset: 1; opacity: 0; } 40.5% { opacity: 1; } 48%, 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes beam-4 { 0%, 64% { stroke-dashoffset: 1; opacity: 0; } 64.5% { opacity: 1; } 72%, 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+@keyframes fill-1 { 0% { transform: scaleX(0); } 24%, 100% { transform: scaleX(1); } }
+@keyframes fill-2 { 0%, 24% { transform: scaleX(0); } 48%, 100% { transform: scaleX(1); } }
+@keyframes fill-3 { 0%, 48% { transform: scaleX(0); } 72%, 100% { transform: scaleX(1); } }
+@keyframes fill-4 { 0%, 72% { transform: scaleX(0); } 98%, 100% { transform: scaleX(1); } }
+@keyframes fill-23 { 0%, 24% { transform: scaleX(0); } 72%, 100% { transform: scaleX(1); } }
+@keyframes fill-34 { 0%, 48% { transform: scaleX(0); } 98%, 100% { transform: scaleX(1); } }
+
+@keyframes grow-4 { 0%, 74% { transform: scaleX(0); } 84%, 100% { transform: scaleX(1); } }
+@keyframes rise-3 { 0%, 50% { transform: scaleY(0.2); } 62%, 100% { transform: scaleY(1); } }
+@keyframes rise-4 { 0%, 74% { transform: scaleY(0.25); } 88%, 100% { transform: scaleY(1); } }
+@keyframes draw-3 { 0%, 50% { stroke-dashoffset: 1; } 66%, 100% { stroke-dashoffset: 0; } }
+@keyframes late-3 { 0%, 65% { opacity: 0; } 68%, 100% { opacity: 1; } }
+@keyframes drop-4 { 0%, 74% { transform: translateY(-160px); } 86%, 100% { transform: none; } }
+@keyframes needle { 0%, 50% { transform: rotate(-62deg); } 62%, 96% { transform: rotate(58deg); } 100% { transform: rotate(-62deg); } }
+@keyframes type-in { 0%, 2% { clip-path: inset(0 100% 0 0); } 16%, 100% { clip-path: inset(0 -2% 0 0); } }
+@keyframes say-1 { 0%, 26% { opacity: 0; transform: scale(0.9); } 29%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes say-2 { 0%, 38% { opacity: 0; transform: scale(0.9); } 41%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes say-3 { 0%, 50% { opacity: 0; transform: scale(0.9); } 53%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes squash { from { transform: scale(1.04, 0.95); } to { transform: scale(0.97, 1.05); } }
+@keyframes eq { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+@keyframes play { from { transform: scaleX(0.08); } to { transform: scaleX(0.9); } }
+@keyframes ping { from { transform: scale(0.45); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes drift { from { transform: translateX(-8px); } to { transform: translateX(14px); } }
+@keyframes dash { to { stroke-dashoffset: -84; } }
+@keyframes lane { to { stroke-dashoffset: -26; } }
+@keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes neuron { 0%, 60%, 100% { fill: #040604; } 25% { fill: #39ff14; } }
+@keyframes layer { 0%, 60%, 100% { fill: #0d130e; } 25% { fill: #14401a; } }
+@keyframes scan { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+@keyframes nudge { from { transform: none; } to { transform: translateX(10px); } }
+@keyframes drive { 0% { transform: translateX(-60px); opacity: 0; } 25%, 75% { opacity: 1; } 100% { transform: translateX(24px); opacity: 0; } }
+@keyframes stagger { 0%, 100% { opacity: 0.55; } 30% { opacity: 1; } }
+@keyframes byte-out { 0%, 25% { transform: none; opacity: 0; } 27% { opacity: 1; } 42% { opacity: 1; } 44%, 100% { transform: translateX(368px); opacity: 0; } }
+@keyframes byte-in { 0%, 64% { transform: none; opacity: 0; } 66% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { transform: translateX(-368px); opacity: 0; } }
+
+@keyframes camera {
+  0%, 18% { transform: none; }
+  30%, 44% { transform: translateX(calc((100cqw - 100%) * 0.33)); }
+  54%, 68% { transform: translateX(calc((100cqw - 100%) * 0.67)); }
+  78%, 95% { transform: translateX(calc(100cqw - 100%)); }
+  100% { transform: none; }
+}

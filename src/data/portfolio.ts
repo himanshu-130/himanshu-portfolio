@@ -1,28 +1,30 @@
-// All personal content lives here. Edit this file to update the site.
-// (The page title and social preview tags are in index.html.)
+// Personal details and the short home page lists.
+// Projects are in projects.ts, papers in publications.ts.
+// \u2060 after a hyphen keeps the word on one line.
+// (The default page title and social preview tags are in index.html.)
 
 export const profile = {
   name: 'Himanshu Sharma',
-  initials: 'HS',
-  headline: 'Computer Science Student | Full-Stack Developer | AI Researcher',
+  firstName: 'Himanshu',
+  lastName: 'Sharma',
+  roles: 'Computer Science student, full-\u2060stack developer and AI researcher',
   intro: 'I build full-stack web applications with React and Express, and research applied AI.',
-  badge: 'TCS Ninja Offer Holder', // set to '' to hide
   location: 'India',
   email: 'himanshusharma13805@gmail.com',
   github: 'https://github.com/himanshu-130',
-  linkedin: 'https://www.linkedin.com/in/himanshu-sharma-a2962028b',
+  linkedin: 'https://www.linkedin.com/in/himanshu-sharma-a2962028b/',
   resume: '/resume.pdf',
-  university: 'Chandigarh University',
-  years: '2023–2027',
 }
 
 export const about =
-  'Computer Science student at Chandigarh University (2023-2027) who builds full-stack web applications with React and Express, and researches applied AI. Co-author of two IEEE conference publications on AI-based air pollution prediction. Solved 100+ DSA problems on GeeksforGeeks and provided peer tutoring in Python and Data Structures.'
+  'I study Computer Science at Chandigarh University, build full-\u2060stack web applications with React and Express, and research applied AI. I have co-\u2060authored two IEEE conference papers on AI and air pollution. My latest research looks for sentences in AI answers that their sources do not support.'
 
-export const stats = [
-  { value: '2', label: 'IEEE publications' },
-  { value: '100+', label: 'DSA problems' },
-  { value: '5', label: 'Projects' },
+export const facts = [
+  { label: 'Studying', value: 'B.E. Computer Science and Engineering, Chandigarh University' },
+  { label: 'Published', value: '2 IEEE conference papers, as co-author' },
+  { label: 'Practising', value: '100+ DSA problems on GeeksforGeeks' },
+  { label: 'Teaching', value: 'Peer tutoring in Python and Data Structures' },
+  { label: 'Based in', value: 'India' },
 ]
 
 export const skills = [
@@ -34,71 +36,6 @@ export const skills = [
   { group: 'Tools', items: ['Git', 'GitHub', 'VS Code'] },
 ]
 
-export const marquee = [
-  'React.js', 'Node.js', 'Express.js', 'Python', 'Java', 'C++',
-  'JavaScript', 'SQL', 'Tailwind CSS', 'MySQL', 'REST APIs', 'DSA',
-]
-
-export type ProjectIcon = 'grievance' | 'debate' | 'chat' | 'research' | 'music'
-
-export const projects: {
-  title: string
-  icon: ProjectIcon
-  tag?: string
-  stack: string[]
-  description: string
-}[] = [
-  {
-    title: 'Grievance Redressal System',
-    icon: 'grievance',
-    stack: ['React', 'Express.js', 'Tailwind CSS'],
-    description:
-      'Full-stack grievance management platform with complaint registration, status tracking, and administrative complaint management.',
-  },
-  {
-    title: 'AI Debate Arena',
-    icon: 'debate',
-    stack: ['React', 'Tailwind CSS', 'JavaScript'],
-    description:
-      'AI-powered debate platform where users generate debates on selected topics, with responsive interfaces and AI integration for debate generation.',
-  },
-  {
-    title: 'Java Client-Server Chat Application',
-    icon: 'chat',
-    stack: ['Java', 'Socket Programming', 'TCP/IP'],
-    description:
-      'Real-time chat application using Java sockets and I/O streams for client-server message exchange.',
-  },
-  {
-    title: 'Sentence-Level Hallucination Detection in RAG',
-    icon: 'research',
-    tag: 'Research project · unpublished',
-    stack: ['Python', 'RAG', 'NLP'],
-    description:
-      'Research on semantic grounding over the RAGTruth dataset to detect unsupported sentences in RAG answers.',
-  },
-  {
-    title: 'Music Streaming Web App',
-    icon: 'music',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express'],
-    description:
-      'Music app with song search, catalogue browsing, album artwork, 30-second previews and playback controls. API key stays server-side behind an Express proxy.',
-  },
-]
-
-export const publicationVenue = 'IEEE ICEECT 2024'
-
-export const publications = [
-  {
-    title: 'Minimizing Air Pollution Using Artificial Intelligence',
-    doi: '10.1109/ICEECT61758.2024.10739165',
-  },
-  {
-    title: 'Air Pollution Prediction Systems in City Highways Using Artificial Intelligence',
-    doi: '10.1109/ICEECT61758.2024.10739234',
-  },
-]
-
 export const certifications = [
   { title: 'NPTEL Cloud Computing (12 Weeks)', issuer: 'IIT Kharagpur' },
   { title: 'Spring and Angular Full Stack Developer', issuer: 'Infosys Springboard' },
@@ -107,10 +44,11 @@ export const certifications = [
 ]
 
 export const achievements = [
+  'Offer letter from TCS',
+  'Co-authored 2 IEEE conference publications',
   'Cleared Phase 1 of Linnovatio Hackathon, Chandigarh University',
   'Solved 100+ DSA problems on GeeksforGeeks',
   'Peer tutoring in Python and Data Structures',
-  'Co-authored 2 IEEE conference publications',
 ]
 
 export const education = {
