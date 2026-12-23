@@ -55,7 +55,6 @@ export function Backdrop({ id, word }: { id: BackdropId; word: string }) {
   return (
     <div className="backdrop" aria-hidden="true">
       <Layer speed={0.3} className="bg-glow" />
-      <Layer speed={0.22} className="bg-grid" />
       <Layer speed={0.4} className="backdrop-far">
         <svg viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMid slice">
           {far.map((d) => <path key={d} d={d} />)}

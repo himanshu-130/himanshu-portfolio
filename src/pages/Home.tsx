@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent } from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, ArrowUpRight, Download, Mail } from 'lucide-react'
 import {
@@ -14,19 +14,12 @@ import { external, GithubIcon, Heading, Reveal, SectionLink, SocialLinks, Tags, 
 const enter = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
 function Hero() {
-  const first = useParallax<HTMLSpanElement>({ speed: -0.16, axis: 'x', from: 'top' })
-  const last = useParallax<HTMLSpanElement>({ speed: 0.16, axis: 'x', from: 'top' })
-
-  // The light on the letters follows the mouse along the blade.
-  const follow = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== 'mouse') return
-    event.currentTarget.style.setProperty('--mx', `${(event.clientX / window.innerWidth) * 100}%`)
-  }
+  const first = useParallax<HTMLSpanElement>({ speed: -0.05, axis: 'x', from: 'top' })
+  const last = useParallax<HTMLSpanElement>({ speed: 0.05, axis: 'x', from: 'top' })
 
   return (
-    <section id="top" className="hero" onPointerMove={follow}>
+    <section id="top" className="hero">
       <Layer speed={0.32} className="bg-glow" />
-      <Layer speed={0.24} className="bg-grid" />
       <Layer speed={0.45} className="bg-dust" />
       <Layer speed={0.14} className="bg-dust bg-dust-near" />
 
@@ -35,8 +28,7 @@ function Hero() {
           <span className="hero-row" aria-hidden="true">
             <span ref={first} className="hero-shift"><span className="hero-word hero-first">{profile.firstName}</span></span>
           </span>
-          <span className="hero-blade" aria-hidden="true" />
-          <span className="hero-row hero-row-last" aria-hidden="true">
+          <span className="hero-row" aria-hidden="true">
             <span ref={last} className="hero-shift"><span className="hero-word hero-last">{profile.lastName}</span></span>
           </span>
         </h1>
